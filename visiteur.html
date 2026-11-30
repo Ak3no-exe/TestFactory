@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>TestFactory – Tests gaming en live</title><meta name="description" content="TestFactory : on teste ton matos gaming en live (souris, clavier, casque, manettes…) et on donne un avis honnête avec une note sur 10."><meta property="og:title" content="TestFactory – Tests gaming en live"><meta property="og:description" content="Avis honnêtes sur le matériel gaming, notes et vidéos de test."><meta property="og:type" content="website"><meta name="theme-color" content="#07040f"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎮%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07040f;--surface:#120a22;--line:#3a1f66;--text:#f3eeff;--muted:#a99cc9;--accent:#b44cff;--ink:#fff;--head:'Unbounded','Arial Black',sans-serif;--body:'Manrope','Segoe UI',Arial,sans-serif;box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(60rem 30rem at 85% -5%,#3b0f73 0,transparent 60%),var(--bg);color:var(--text);font:400 1rem/1.6 var(--body)}
+a{color:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:960px;margin:0 auto;padding:.9rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.logo{font:800 1.15rem var(--head);text-decoration:none;text-shadow:0 0 12px var(--accent)}.logo span{background:var(--accent);color:var(--ink);padding:.05em .35em;border-radius:6px;margin-left:.15em;box-shadow:0 0 16px var(--accent)}
+nav{display:flex;gap:.4rem}nav button{font:700 .95rem var(--body);background:none;color:var(--muted);border:0;padding:.5rem .95rem;border-radius:99px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--accent);color:var(--ink)}
+main{max-width:960px;margin:0 auto;padding:2.2rem 1.2rem 3rem}section[hidden]{display:none}
+h1{font:800 clamp(2rem,7vw,3.4rem)/1.05 var(--head);letter-spacing:-.03em;margin:0 0 1.2rem;max-width:14ch}h1,h2{text-shadow:0 0 18px rgba(180,76,255,.55)}
+h2{font:600 1.2rem var(--head);margin:0 0 .6rem}h2.sec{margin-top:2.6rem}
+.lead{font-size:1.1rem;color:var(--muted);max-width:56ch}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:2rem}
+.box,.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 0 26px rgba(120,40,200,.18)}.box{padding:1.3rem}.box p{margin:0;color:var(--muted)}
+.chips,.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.row{margin-top:0}
+.chip{border:1px solid var(--line);border-radius:99px;padding:.35rem .95rem;font-weight:700;font-size:.9rem;text-decoration:none;background:var(--surface)}a.chip:hover{border-color:var(--accent);box-shadow:0 0 14px var(--accent)}
+.hero{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center}
+.neon{width:100%;max-width:380px;justify-self:center;filter:drop-shadow(0 0 8px var(--accent)) drop-shadow(0 0 22px var(--accent))}
+.steps{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:1rem}
+.step{border-left:3px solid var(--accent);padding:.2rem 0 .2rem 1rem}.step b{font:600 1rem var(--head);display:block;margin-bottom:.3rem}.step span{color:var(--muted)}
+.cards{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));margin-top:1.6rem}
+.card{overflow:hidden;display:flex;flex-direction:column}.card:hover{border-color:var(--accent)}
+.strip{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0d0718}.strip>.ph{width:100%;height:100%}.strip>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity .9s ease,transform 7s ease-out}.strip>img.on{opacity:1;transform:scale(1.1)}.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;gap:5px;justify-content:center}.dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.4);transition:.4s}.dots i.on{background:var(--accent);width:18px}@media(prefers-reduced-motion:reduce){.strip>img{transition:opacity .01s;transform:none!important}}
+.ph{display:grid;place-items:center;font:800 3rem var(--head);color:var(--accent)}
+.body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.tag{align-self:flex-start;font-size:.8rem;font-weight:700;background:var(--line);padding:.2rem .65rem;border-radius:99px}
+.card h3{font:600 1.05rem var(--head);margin:0}.score{font:800 1.4rem var(--head);color:var(--accent)}.score small{font:600 .85rem var(--body);color:var(--muted)}
+.avis{margin:0;color:var(--muted);flex:1;white-space:pre-line}
+.btn{display:inline-block;text-align:center;background:var(--accent);color:var(--ink);font:700 .95rem var(--body);text-decoration:none;padding:.65rem 1rem;border:0;border-radius:10px;cursor:pointer;box-shadow:0 0 18px rgba(180,76,255,.55)}
+.btn.alt{background:none;color:var(--text);border:1px solid var(--line);box-shadow:none}
+.note{color:var(--muted);font-size:.9rem}
+footer{max-width:960px;margin:0 auto;padding:1.5rem 1.2rem 2rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+.owner{border:1px dashed var(--accent);border-radius:14px;padding:1.2rem;margin-top:1.4rem}
+form{display:grid;gap:.7rem}label{font-weight:700;font-size:.9rem;display:grid;gap:.25rem}
+input,textarea,select{font:400 1rem var(--body);background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;width:100%}textarea{min-height:110px;resize:vertical}
+.two{display:grid;gap:.7rem;grid-template-columns:1fr 1fr}.btn.sm{padding:.35rem .7rem;font-size:.8rem}
+.chip button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1rem;padding:0;margin-left:.4rem}
+.msg{color:#d58bff;font-weight:700;min-height:1.4em}
+.plat{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;padding:.5rem 1rem .6rem;border-top:1px solid var(--line)}.plat .chip{display:inline-flex;align-items:center;gap:.4rem}.plat svg{width:18px;height:18px;flex:none}.gauge{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:.35rem 0 .6rem}.gauge i{display:block;height:100%;width:var(--v);background:var(--c);border-radius:99px;box-shadow:0 0 10px var(--c);animation:gfill .9s ease-out}@keyframes gfill{from{width:0}}@media(prefers-reduced-motion:reduce){.gauge i{animation:none}}</style></head>
+<body><div id="root"></div>
+<script type="module">
+// Lien de la base Firebase (Realtime Database) : saisi via 7 appuis sur le ©.
+const BAKED="https://testfactory-919f3-default-rtdb.europe-west1.firebasedatabase.app";
+let dbUrl=BAKED||'';try{dbUrl=dbUrl||localStorage.getItem('fburl')||''}catch(e){}
+
+const T=['presentation','collabs','top','contact','legal'],NAV=[['presentation','Présentation'],['collabs','Collabs'],['top','Top'],['contact','Contact']],S={links:[],posts:[],mail:'',msgs:[],cat:''};
+const CATS=['Clavier','Souris','Casque','Manette','Écran','Micro','Autre'];
+const used=()=>[...new Set(S.posts.map(p=>p.cat).filter(Boolean))];
+const vis=()=>{const u=used();return S.posts.filter(p=>!S.cat||!u.includes(S.cat)||p.cat===S.cat)};
+const yt=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);return m?`<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" loading="lazy" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px"></iframe>`:''};
+const esc=s=>{const d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML.replace(/"/g,'&quot;')};
+const ok=u=>typeof u==='string'&&u.startsWith('https://');
+const card=p=>{
+ const imgs=(p.imgs||[]).filter(s=>s.startsWith('data:image/')),pics=imgs.map((s,i)=>`<img${i?'':' class="on"'} src="${esc(s)}" alt="${esc(p.produit)}">`).join('')+(imgs.length>1?`<span class="dots">${imgs.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span>`:'')||`<div class="ph">${esc((p.marque||'?')[0])}</div>`;
+ return `<article class="card"><div class="strip">${pics}</div><div class="body"><span class="tag">${p.origine==='achete'?'Acheté par nous · '+esc(p.marque):'Produit offert par '+esc(p.offrant||p.marque)}</span><h3>${esc(p.produit)}</h3>${p.cat?`<small class="note">${esc(p.cat)}${p.prix?' · '+esc(p.prix):''}</small>`:''}<div class="score">${esc(p.note)}<small> / 10</small></div>${gauge(p.note)}<p class="avis">${esc(p.avis)}</p>${p.plus?`<p class="avis">👍 ${esc(p.plus)}</p>`:''}${p.moins?`<p class="avis">👎 ${esc(p.moins)}</p>`:''}${yt(p.video)}<div class="row">${ok(p.video)?`<a class="btn" href="${esc(p.video)}" target="_blank" rel="noopener noreferrer">Voir mon test</a>`:''}${ok(p.boutique)?`<a class="btn alt" href="${esc(p.boutique)}" target="_blank" rel="noopener noreferrer">Voir la boutique</a>`:''}</div><small class="note">${esc(p.date)}</small></div></article>`};
+
+const gauge=v=>{const n=Math.max(0,Math.min(10,parseFloat(String(v).replace(',','.'))||0)),c=n<5?'#ef4444':n<7?'#f59e0b':'#22c55e';return `<div class="gauge" role="img" aria-label="${n} sur 10" style="--v:${n*10}%;--c:${c}"><i></i></div>`};
+const IC={
+tiktok:'<path fill="currentColor" d="M12.5.02c1.3-.02 2.6-.01 3.9-.02.1 1.5.6 3.1 1.8 4.2 1.1 1.1 2.7 1.6 4.2 1.8v4c-1.4-.05-2.9-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>',
+youtube:'<path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.7 15.5v-7l6 3.5z"/>',
+instagram:'<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/>',
+twitch:'<path fill="currentColor" fill-rule="evenodd" d="M4 2 2.5 6.5v14H8V23h3l2.5-2.5h4L22 16V2zm16 12-3 3h-5l-2.5 2.5V17H6V4h14zm-4.5-7h-2v5h2zm-5 0h-2v5h2z"/>',
+facebook:'<path fill="currentColor" d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.3-1.6 1.6-1.6h1.8V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.4v2.3H7.1v3.3h2.9V22z"/>',
+x:'<path fill="currentColor" d="M18.2 2.3h3.3l-7.2 8.2 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.8L1.2 2.3h6.8l4.7 6.2zM17 19.8h1.8L7 4.2H5z"/>',
+link:'<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
+const ico=l=>{const t=((l.u||'')+' '+(l.n||'')).toLowerCase();const k=/tiktok/.test(t)?'tiktok':/youtu/.test(t)?'youtube':/instagram/.test(t)?'instagram':/twitch/.test(t)?'twitch':/facebook|fb\.com/.test(t)?'facebook':/twitter|(^|[\s\/.])x\.com/.test(t)?'x':'link';return `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`};
+function render(){
+ let h=location.hash.slice(1);if(!T.includes(h))h='presentation';
+ const chips=S.links.map(l=>ok(l.u)?`<a class="chip" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">${ico(l)}${esc(l.n)}</a>`:`<span class="chip">${ico(l)}${esc(l.n)}</span>`).join('');
+ const sec=(id,html)=>`<section${h===id?'':' hidden'}>${html}</section>`;
+ document.getElementById('root').innerHTML=`<header><div class="bar"><a class="logo" href="#presentation">TEST<span>FACTORY</span></a><nav>${NAV.map(([t,l])=>`<button data-t="${t}" aria-selected="${t===h}">${l}</button>`).join('')}</nav></div>${chips?`<div class="plat">${chips}</div>`:''}</header><main>`+
+ sec('presentation',`<div class="hero"><div><h1>On teste ton matos gaming, en live.</h1><p class="lead">Une équipe de potes passionnés de jeux vidéo. On essaie les produits devant vous, on dit ce qu’on en pense, sans filtre.</p><div class="row" style="margin-top:1.4rem"><button class="btn" data-t="collabs">Voir nos collabs</button><button class="btn alt" data-t="contact">Contacter l’équipe</button></div></div><svg class="neon" viewBox="0 0 320 220" fill="none" stroke="#d58bff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Manette de jeu néon"><path d="M85 50h150c32 0 52 34 62 84 6 38-20 54-44 38l-32-24H99l-32 24c-24 16-50 0-44-38 10-50 30-84 62-84z"/><path d="M100 92v36M82 110h36"/><circle cx="222" cy="96" r="8"/><circle cx="246" cy="114" r="8"/><circle cx="222" cy="132" r="8"/><circle cx="198" cy="114" r="8"/><path d="M140 112h40"/></svg></div>
+ <h2 class="sec">Qui je suis</h2><div class="box"><p>Je suis fan de jeux vidéo et j’ai lancé TestFactory avec mes potes. L’idée est simple : tester pour de vrai le matériel et les produits gaming, et en parler franchement. C’est moi qui crée le site et l’appli de l’équipe, et on gère nos réseaux ensemble.</p></div>
+ <h2 class="sec">Ce qu’on fait</h2><p class="lead">On publie nos tests sur TikTok, Instagram et YouTube. Chaque collab a sa fiche sur ce site, avec nos images, nos vidéos et le lien vers la boutique de la marque.</p>
+ <div class="steps"><div class="step"><b>1. Une marque nous contacte</b><span>Elle nous envoie un produit gaming à essayer.</span></div><div class="step"><b>2. On teste en live</b><span>Prise en main, réactions et premières impressions.</span></div><div class="step"><b>3. Notre verdict</b><span>Un avis honnête avec une note sur 10.</span></div></div>
+ <h2 class="sec">Ce qu’on veut faire dans le futur</h2><p class="lead">Notre but : devenir l’équipe de testeurs que les marques gaming ont envie de contacter.</p>
+ <div class="steps"><div class="step"><b>Maintenant</b><span>Poster régulièrement et faire nos premiers lives de test.</span></div><div class="step"><b>Bientôt</b><span>Grandir notre audience et recevoir nos premiers produits.</span></div><div class="step"><b>Plus tard</b><span>Lancer notre appli pour que les marques nous contactent facilement.</span></div></div>
+ `)+
+ sec('collabs',`<h1>Nos collabs</h1><p class="lead">Les produits testés avec des marques partenaires. Chaque avis est honnête.</p>${used().length?`<div class="chips">${['Tout',...used()].map(c=>`<button class="btn${(S.cat||'Tout')===c||(c==='Tout'&&!used().includes(S.cat))?'':' alt'} sm" data-f="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}<div class="cards">${vis().length?vis().map(card).join(''):'<p class="note">Aucune collab pour le moment.</p>'}</div>`)+
+ sec('top',`<h1>Top produits</h1><p class="lead">Nos meilleures notes, classées.</p><div class="cards">${S.posts.length?[...S.posts].sort((a,b)=>b.note-a.note).slice(0,10).map((p,i)=>card({...p,produit:'#'+(i+1)+' '+p.produit})).join(''):'<p class="note">Pas encore de classement.</p>'}</div>`)+
+ sec('legal',`<h1>Mentions légales</h1><div class="box"><p>Éditeur : l’équipe TestFactory${S.mail?' — '+esc(S.mail):''}. Hébergement : à compléter avec ton hébergeur. Les produits marqués « offert » ont été fournis gratuitement par la marque ; cela n’influence pas nos notes. Les messages envoyés via le formulaire ne servent qu’à répondre aux marques et ne sont pas transmis à des tiers.</p></div>`)+
+ sec('contact',`<h1>Une marque ? Parlons-en.</h1><p class="lead">Écrivez-nous avec le nom de votre marque, le produit et un lien vers votre boutique.</p><div class="grid"><div class="box"><h2>Par mail</h2><p>${S.mail?`<a href="mailto:${esc(S.mail)}">${esc(S.mail)}</a>`:'Bientôt disponible'}</p></div><div class="box"><h2>Notre façon de travailler</h2><p>Les produits reçus sont toujours annoncés comme offerts. Notre avis reste libre.</p></div></div>`)+
+ `</main><footer><span id="sx">©</span> 2026 TestFactory · Les produits marqués « offert » nous ont été envoyés par la marque. · <a href="#legal">Mentions légales</a></footer>`;
+}
+const say=t=>document.querySelectorAll('.msg').forEach(e=>e.textContent=t);
+const fix=u=>{u=(u||'').trim();return !u?'':(/^https?:\/\//i.test(u)?u.replace(/^http:/i,'https:'):'https://'+u)};
+const shrink=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))};i.src=fr.result};fr.readAsDataURL(f)});
+const soft=()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('form'))return;render()};
+const api=async(m,path,v)=>{const r=await fetch(dbUrl+'/'+path+'.json'+'',{method:m,body:v===undefined?undefined:JSON.stringify(v)});if(!r.ok)throw new Error(r.status);return r.json()};
+const entries=o=>Object.entries(o||{}).map(([id,v])=>({...v,id}));
+async function load(){if(!dbUrl)return;try{const [l,p,m]=await Promise.all([api('GET','links'),api('GET','posts'),api('GET','settings/mail')]);S.links=entries(l).sort((a,b)=>a.ts-b.ts);S.posts=entries(p).sort((a,b)=>b.ts-a.ts);S.mail=m||'';soft()}catch(e){say('Impossible de lire la base : vérifie le lien et les règles (lecture autorisée).')}}
+
+// Endroit secret : 7 appuis rapides sur le « © » du pied de page.
+function fbPanel(){
+  return dbUrl?`<div class="owner"><h2>Firebase connecté ✓</h2><p class="note">${esc(dbUrl)}</p><p class="note">Pour que les visiteurs voient tes posts, télécharge le site avec ton lien intégré, puis héberge ce fichier à la place de l’ancien.</p><button class="btn" id="exp" type="button">Télécharger le site</button> <button class="btn alt" id="rst" type="button">Changer le lien</button></div>`
+ :`<div class="owner"><h2>Lien Firebase</h2><form id="fcfg"><label>Colle ici le lien de ta base Firebase (Realtime Database)<input name="c" required placeholder="https://ton-projet-default-rtdb.europe-west1.firebasedatabase.app"></label><button class="btn" type="submit">Enregistrer</button></form><p class="note">Il faut que les règles de la base autorisent la lecture et l’écriture (voir le guide).</p></div>`;
+}
+function openSecret(){closeSecret();const o=document.createElement('div');o.id='sxo';
+ o.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(7,4,15,.92);display:grid;place-items:center;padding:1rem;overflow:auto';
+ o.innerHTML='<div style="max-width:560px;width:100%"><p class="msg"></p>'+fbPanel()+'<p style="text-align:center"><button class="btn alt" id="sxc" type="button">Fermer</button></p></div>';
+ document.body.appendChild(o)}
+function closeSecret(){const o=document.getElementById('sxo');if(o)o.remove()}
+let sxN=0,sxT=0;
+document.addEventListener('click',e=>{if(e.target.id!=='sx')return;const n=Date.now();sxN=n-sxT<1500?sxN+1:1;sxT=n;if(sxN>=7){sxN=0;openSecret()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSecret()});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=new FormData(f);
+ if(f.id==='fcfg'){const m=String(d.get('c')).match(/https:\/\/[^\s"'\/]+\.(firebaseio\.com|firebasedatabase\.app)/);if(!m){say('Ce lien ne ressemble pas à une base Firebase (il finit par firebaseio.com ou firebasedatabase.app).');return}
+  dbUrl=m[0];try{localStorage.setItem('fburl',dbUrl)}catch(x){}render();load();openSecret();return}
+});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='sxc'){closeSecret();return}
+ if(b.dataset.f){S.cat=b.dataset.f;render();return}
+ if(b.dataset.t){location.hash=b.dataset.t;window.scrollTo(0,0);return}
+ if(b.id==='rst'){dbUrl='';try{localStorage.removeItem('fburl')}catch(x){}S.links=[];S.posts=[];render();openSecret();return}
+ if(b.id==='exp'){try{const t=(await (await fetch(location.href.split('#')[0])).text()).replace('const BAKED=null;','const BAKED='+JSON.stringify(dbUrl)+';');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/html'}));a.download='index.html';a.click()}catch(x){say('Téléchargement impossible : héberge d’abord le site en ligne.')}return}
+});
+addEventListener('hashchange',render);setInterval(()=>document.querySelectorAll('.strip').forEach(st=>{const im=st.querySelectorAll('img'),dt=st.querySelectorAll('.dots i');if(im.length<2)return;let i=[...im].findIndex(x=>x.classList.contains('on'));im[i].classList.remove('on');if(dt[i])dt[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');if(dt[i])dt[i].classList.add('on')}),3500);
+render();load();setInterval(load,30000);
+</script></body></html>
